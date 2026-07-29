@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ day|date:"d M Y" }} · Diet Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ day|date:"d M Y" }}</h1>
+  <span class="chip">{{ day|date:"l" }}</span>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="{% url 'history' %}">← History</a>
+  <a class="btn btn-ghost btn-sm" href="{% url 'dashboard' %}?date={{ day|date:'Y-m-d' }}">Add a meal</a>
+</div>
+
+<div class="tiles">
+  <div class="tile">
+    <div class="t-label">Calories</div>
+    <div class="t-value">{{ eaten }}</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Goal</div>
+    <div class="t-value">{{ goal }}</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Protein</div>
+    <div class="t-value">{{ protein|floatformat:0 }} g</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Carbs</div>
+    <div class="t-value">{{ carbs|floatformat:0 }} g</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Fat</div>
+    <div class="t-value">{{ fat|floatformat:0 }} g</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><h2>Meals</h2></div>
+  {% if meals %}
+  <div class="meal-list">
+    {% for meal in meals %}{% include "tracker/_meal.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="empty"><span class="emoji">🥣</span> Nothing was logged on this day.</div>
+  {% endif %}
+</div>
+{% endblock %}

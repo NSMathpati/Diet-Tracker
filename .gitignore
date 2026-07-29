@@ -1,0 +1,36 @@
+# Secrets / environment
+.env
+.env.*
+*.pem
+
+# Docker (kept local, not tracked)
+Dockerfile
+Dockerfile.*
+.dockerignore
+docker-compose*.yml
+
+# Virtual environments
+dietenv/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.log
+
+# Tooling / editors / OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

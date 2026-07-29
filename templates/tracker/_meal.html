@@ -1,0 +1,31 @@
+{# One meal row, shared by the dashboard and the day detail page. #}
+<div class="meal">
+  {% if meal.photo %}
+    <img class="meal-thumb" src="{{ meal.photo.url }}" alt="">
+  {% else %}
+    <div class="meal-thumb">🍽️</div>
+  {% endif %}
+
+  <div class="meal-body">
+    <div class="meal-desc">{{ meal.description }}</div>
+    <div class="meal-meta">
+      <span class="chip">{{ meal.get_meal_type_display }}</span>
+      <span class="chip">{{ meal.bowls|floatformat:"-2" }} bowl{{ meal.bowls|floatformat:"-2"|pluralize }}</span>
+      {% if meal.ai_confidence %}<span class="chip chip-green">{{ meal.ai_confidence }} confidence</span>{% endif %}
+      {% if not meal.analysis_ok %}<span class="chip chip-warn">not analysed</span>{% endif %}
+    </div>
+    {% if meal.ai_notes %}<div class="meal-note">{{ meal.ai_notes }}</div>{% endif %}
+    {% if meal.analysis_error %}<div class="meal-note">{{ meal.analysis_error }}</div>{% endif %}
+  </div>
+
+  <div style="text-align:right">
+    <div class="meal-kcal">{{ meal.calories }} kcal</div>
+    <div class="small muted">P {{ meal.protein_g|floatformat:0 }} · C {{ meal.carbs_g|floatformat:0 }} · F {{ meal.fat_g|floatformat:0 }}</div>
+  </div>
+
+  <form method="post" action="{% url 'delete_meal' meal.pk %}"
+        onsubmit="return confirm('Delete this meal?')">
+    {% csrf_token %}
+    <button class="btn btn-ghost btn-sm btn-danger" type="submit" aria-label="Delete meal">✕</button>
+  </form>
+</div>

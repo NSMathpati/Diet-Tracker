@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Logged out · Diet Tracker{% endblock %}
+{% block page_class %}auth{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="text-align:center">
+  <div class="auth-logo">👋</div>
+  <div class="auth-head">
+    <h1>You're logged out</h1>
+    <p>Your meal history is safe and waiting for you.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'login' %}">Log back in</a>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}History · Diet Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>History</h1>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="{% url 'dashboard' %}">Back to today</a>
+</div>
+
+<div class="tiles">
+  <div class="tile">
+    <div class="t-label">Days logged</div>
+    <div class="t-value">{{ days|length }}</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Meals logged</div>
+    <div class="t-value">{{ total_meals }}</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Total calories</div>
+    <div class="t-value">{{ total_calories }}</div>
+  </div>
+  <div class="tile">
+    <div class="t-label">Daily average</div>
+    <div class="t-value">{{ average }}</div>
+  </div>
+</div>
+
+{% if chart %}
+<div class="card">
+  <div class="card-title">
+    <h2>Last {{ chart|length }} logged day{{ chart|length|pluralize }}</h2>
+    <span class="chip">goal {{ goal }} kcal</span>
+  </div>
+  <div class="chart">
+    {% for entry in chart %}
+    <div class="bar {% if entry.over %}over{% endif %}" title="{{ entry.date|date:'d M Y' }} — {{ entry.calories }} kcal">
+      <i data-height="{{ entry.height }}" style="height:0"></i>
+      <span>{{ entry.date|date:"d/m" }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-title"><h2>All days</h2></div>
+  {% if days %}
+  <div class="meal-list">
+    {% for entry in days %}
+    <a class="day-row {% if entry.over %}over{% endif %}" href="{% url 'day_detail' entry.date|date:'Y-m-d' %}">
+      <span class="d-date">{{ entry.date|date:"d M Y" }}</span>
+      <span class="chip">{{ entry.date|date:"D" }}</span>
+      <span class="d-bar"><i style="width:{{ entry.percent }}%"></i></span>
+      <span class="d-kcal">{{ entry.calories }} kcal</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <span class="emoji">📖</span>
+    No history yet — log your first meal to start the streak.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
