@@ -1,0 +1,30 @@
+# Says hello on every push to the testAction branch.
+# GitHub picks this up automatically because of where it lives:
+# .github/workflows/ in the repo root.
+
+name: Hello on testAction
+
+# WHEN it runs.
+on:
+  push:
+    branches:
+      - testAction
+  # Lets you also start it by hand from the Actions tab.
+  workflow_dispatch:
+
+# WHAT it runs.
+jobs:
+  say-hello:
+    name: Say hello
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say hello
+        run: echo "Hello from the testAction branch!"
+
+      - name: Show what triggered this
+        run: |
+          echo "Branch:  ${{ github.ref_name }}"
+          echo "Pushed by: ${{ github.actor }}"
+          echo "Commit:  ${{ github.sha }}"
+          echo "Message: ${{ github.event.head_commit.message }}"
